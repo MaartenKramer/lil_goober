@@ -11,9 +11,8 @@ public class TurnOnAndOff : MonoBehaviour
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private GameObject noPowerGoober;
     [SerializeField] private GameObject noPowerRadar;
-    [SerializeField] private GameObject noGoober;
-    [SerializeField] private GameObject radarLine1;
-    [SerializeField] private GameObject radarLine2;
+    [SerializeField] private GameObject noGooberGoober;
+    [SerializeField] private GameObject noGooberRadar;
 
     void Start()
     {
@@ -35,9 +34,8 @@ public class TurnOnAndOff : MonoBehaviour
         playerMovement.enabled = false;
         noPowerGoober.SetActive(true);
         noPowerRadar.SetActive(true);
-        noGoober.SetActive(true);
-        radarLine1.SetActive(false);
-        radarLine2.SetActive(false);
+        noGooberGoober.SetActive(true);
+        noGooberRadar.SetActive(true);
     }
 
     private void GeneratorOn()
@@ -49,8 +47,7 @@ public class TurnOnAndOff : MonoBehaviour
     private void GooberOn()
     {
         playerMovement.enabled = true;
-        noGoober.SetActive(false);
-        radarLine1.SetActive(true);
-        radarLine2.SetActive(true);
+        noGooberGoober.SetActive(false);
+        noGooberRadar.SetActive(false);
     }
 }

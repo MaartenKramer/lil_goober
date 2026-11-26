@@ -7,6 +7,8 @@ public class PlayerUI : MonoBehaviour
 {
     [SerializeField] private FrequencyMatchGame frequencyMatch;
 
+    [SerializeField] private bool turnOffScreenEffects = false;
+
     [SerializeField] private TextMeshProUGUI topText;
     [SerializeField] private TextMeshProUGUI connectionText;
     [SerializeField] private TextMeshProUGUI endText;
@@ -21,7 +23,7 @@ public class PlayerUI : MonoBehaviour
     [SerializeField] private float textOnScreenTime = 2f;
     [SerializeField] private float fadeSpeed = 1f;
 
-    private int connectionPercentage = 0;
+    public int connectionPercentage = 0;
     private string persistText;
     private bool textIsFading;
     private Color fadeStartColor;
@@ -33,13 +35,22 @@ public class PlayerUI : MonoBehaviour
         endText.enabled = false;
         endBackground.enabled = false;
         topText.SetText("");
+
+        if (turnOffScreenEffects)
+        {
+            blackness.gameObject.SetActive(false);
+            tvStatic.gameObject.SetActive(false);
+        }
     }
 
     private void Update()
     {
-        SetConnectionText();
-        SetBlackness();
-        SetStaticLevel();
+        if (!turnOffScreenEffects)
+        {
+            SetConnectionText();
+            SetBlackness();
+            SetStaticLevel();
+        }
 
         if (textIsFading)
             FadeText();

@@ -5,12 +5,16 @@ using UnityEngine.ProBuilder;
 
 public class FrequencyMatchGame : MonoBehaviour
 {
+    [SerializeField] private PlayerUI playerUI;
+
     [SerializeField] private FrequencyLine radarLine;
     [SerializeField] private FrequencyLine antennaLine;
 
     [SerializeField] private GameObject radarBlue;
     [SerializeField] private GameObject radarRed;
     [SerializeField] private GameObject sweepLine;
+    [SerializeField] private GameObject buildingOutlinesParent;
+    [SerializeField] private List<GameObject> buildingOutlines;
 
     [SerializeField] private Knob amplitudeKnob;
     [SerializeField] private Knob wavelengthKnob;
@@ -49,6 +53,9 @@ public class FrequencyMatchGame : MonoBehaviour
 
         foreach (GameObject radarIcon in radarIcons)
             radarIcon.SetActive(false);
+
+        foreach (Transform transform in buildingOutlinesParent.transform)
+            buildingOutlines.Add(transform.gameObject);
 
         // Get bounds of level
         var (minBounds, maxBounds) = GetLevelBounds();
@@ -91,7 +98,9 @@ public class FrequencyMatchGame : MonoBehaviour
         }
         else if (radarIsOn)
             ToggleRadar();
-}
+
+        SetBuildingOutlineOpacity();
+    }
 
     private void ToggleRadar()
     {
@@ -141,5 +150,24 @@ public class FrequencyMatchGame : MonoBehaviour
         }
         
         return (new Vector2(min_x, min_y), new Vector2(max_x, max_y));
+    }
+
+    private void SetBuildingOutlineOpacity()
+    {
+        float transparency = 0;
+
+        if (playerUI.connectionPercentage > 50)
+            transparency = 1f;
+        else
+            transparency = ((float)playerUI.connectionPercentage) / 100;
+
+        foreach (GameObject buildingOutline in buildingOutlines)
+        {
+            Color materialColor = buildingOutline.GetComponent<MeshRenderer>().material.color;
+            Color newOpacity = new Color(materialColor.r, materialColor.g, materialColor.b, transparency);
+            buildingOutline.GetComponent<MeshRenderer>().material.color = newOpacity;
+        }
+
+        Debug.Log(transparency);
     }
 }
