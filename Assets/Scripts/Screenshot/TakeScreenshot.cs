@@ -1,27 +1,36 @@
 using UnityEngine;
 using UnityEngine.UI;
-using System.IO;
 using System.Collections;
-using UnityEngine.InputSystem;
 
 public class TakeScreenshot : MonoBehaviour
 {
-    [SerializeField] Image whereToShowScreenshot;
+    [SerializeField] private Image whereToShowNewScreenshot;
+    [SerializeField] private Image whereToShowOldScreenshot;
 
-    public InputActionReference screenshotInput;
+    [SerializeField] Slider oldScreenshotSlider;
 
-    public Animator overlayAnimation;
+    [SerializeField] private Camera gooberCamera;
 
-    public Camera gooberCamera;
+    [SerializeField] private float sliderDownInterval = 0.05f;
+    [SerializeField] private float sliderDownValue = 0.05f;
+
+    private void Start()
+    {
+        oldScreenshotSlider.value = 1;
+        TakeScreenshotAndShow();
+        StartCoroutine(SliderDown());
+    }
 
     private void Update()
     {
-        if (screenshotInput.action.WasPressedThisFrame())
+        if (oldScreenshotSlider.value <= 0)
         {
+            StopAllCoroutines();
+            whereToShowOldScreenshot.sprite = whereToShowNewScreenshot.sprite;
             TakeScreenshotAndShow();
-
-            PlayOverlayAnimation();
-        }    
+            oldScreenshotSlider.value = 1;
+            StartCoroutine(SliderDown());
+        }
     }
 
     Texture2D RTImage(Camera gooberCamera)
@@ -46,18 +55,20 @@ public class TakeScreenshot : MonoBehaviour
 
     private void TakeScreenshotAndShow()
     {
-
-    
         Texture2D screenshot = RTImage(gooberCamera);
 
         Sprite screenshotSprite = Sprite.Create(screenshot, new Rect(0, 0, screenshot.width, screenshot.height), new Vector2(0.5f, 0.5f));
 
-        whereToShowScreenshot.enabled = true;
-        whereToShowScreenshot.sprite = screenshotSprite;
+        whereToShowNewScreenshot.enabled = true;
+        whereToShowNewScreenshot.sprite = screenshotSprite;
     }
 
-        private void PlayOverlayAnimation()
+    private IEnumerator SliderDown()
     {
-        overlayAnimation.Play("Printing", -1, 0f);
+        oldScreenshotSlider.value -= sliderDownValue;
+
+        yield return new WaitForSeconds(sliderDownInterval);
+
+        StartCoroutine(SliderDown());
     }
 }

@@ -15,18 +15,17 @@ public class FrequencyLine : MonoBehaviour
         lineRenderer = GetComponent<LineRenderer>();
     }
 
-    void Update()
-    {
-        DrawLine();
-    }
-
-    private void DrawLine()
+    public void DrawLine()
     {
         float xStart = xLimits.x;
         float xFinish = xLimits.y;
         float tau = Mathf.PI * 2;
 
         lineRenderer.positionCount = pointAmount;
+
+        // Makes sure the line wont be completely horizontal
+        amplitude += 0.1f;
+        wavelength += 0.1f;
 
         for (int currentPoint = 0; currentPoint < pointAmount; currentPoint++)
         {

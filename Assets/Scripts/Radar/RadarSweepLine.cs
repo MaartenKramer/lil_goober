@@ -1,35 +1,52 @@
 using UnityEngine;
-using System.Collections;
 
 public class RadarSweepLine : MonoBehaviour
 {
-    [SerializeField] private Transform goober;
-    [SerializeField] private GameObject playerIcon;
+    [SerializeField] private FrequencyMatchGame frequencyMatch;
 
-    private void Start()
+    [SerializeField] private float rotationSpeed = 150f;
+    [SerializeField] private float radarSize = 30f;
+
+    private void Update()
     {
-        playerIcon.GetComponent<Animator>().enabled = false;
-        playerIcon.transform.position = new Vector3(goober.position.x, playerIcon.transform.position.y, goober.position.z);
+        //Spin radar line
+        this.gameObject.transform.eulerAngles += new Vector3(0f, rotationSpeed * Time.deltaTime, 0f);
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerStay(Collider other)
     {
-        if (other.tag == "InteractObject")
-            other.GetComponent<Animator>().Play("Pulse", -1, 0f);
-
-        if (other.tag == "Player")
+        foreach (GameObject interactable in frequencyMatch.interactables)
         {
-            playerIcon.transform.position = new Vector3(goober.position.x, playerIcon.transform.position.y, goober.position.z);
-            playerIcon.GetComponent<Animator>().Play("Everything");
+            if (other == interactable.GetComponent<Collider>())
+            {
+                int index = frequencyMatch.interactables.IndexOf(interactable);
+                Vector3 interactablePos = interactable.transform.position;
+
+                if (Vector3.Distance(this.gameObject.transform.position, interactable.transform.position) > radarSize)
+                {
+                    Vector3 toRadar = interactablePos - transform.position;
+                    toRadar = Vector3.ClampMagnitude(toRadar, radarSize);
+                    Vector3 targetPos = transform.position + toRadar;
+                    frequencyMatch.radarIcons[index].transform.position = targetPos;
+                }
+                else
+                    frequencyMatch.radarIcons[index].transform.position = interactablePos;
+
+                frequencyMatch.radarIcons[index].GetComponent<Animator>().Play("On");
+            }
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.tag == "Player")
+        foreach (GameObject interactable in frequencyMatch.interactables)
         {
-            playerIcon.GetComponent<Animator>().enabled = true;
-            playerIcon.GetComponent<Animator>().Play("Pulse", -1, 0f);
+            if (other == interactable.GetComponent<Collider>())
+            {
+                int index = frequencyMatch.interactables.IndexOf(interactable);
+
+                frequencyMatch.radarIcons[index].GetComponent<Animator>().Play("Pulse", -1, 0f);
+            }
         }
     }
 }
