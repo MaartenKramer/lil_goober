@@ -14291,10 +14291,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ff02e548de57cc429c2b93e55d93179, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TakeScreenshot
-  whereToShowScreenshot: {fileID: 503077492}
-  screenshotInput: {fileID: 5744978969311662991, guid: d1793e3d0dc462047bb0c40fb7d546cd, type: 3}
-  overlayAnimation: {fileID: 600985603}
+  whereToShowNewScreenshot: {fileID: 0}
+  whereToShowOldScreenshot: {fileID: 0}
+  oldScreenshotSlider: {fileID: 0}
   gooberCamera: {fileID: 1391205889}
+  sliderDownInterval: 0.05
+  sliderDownValue: 0.05
 --- !u!114 &503077492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14761,11 +14763,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86690d9de67042d4db1b4c7765dd915f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GooberCollectManager
-  canvas: {fileID: 914042087}
-  scanText: {fileID: 48781653}
-  textOnScreenTime: 4
-  totalScanAmount: 4
-  currentScanAmount: 0
+  frequencyMatch: {fileID: 0}
+  playerUI: {fileID: 0}
+  baseReturnText: 
+  bunkerCollider: {fileID: 0}
+  radarPlayerIcon: {fileID: 0}
+  goober: {fileID: 0}
 --- !u!4 &717147653 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7387647166450995678, guid: 2a2285525a8a15a47b55dff09203560d, type: 3}
@@ -15110,17 +15113,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aacddc82ad8c9ef41a8f238d9952d762, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrequencyMatchGame
+  playerUI: {fileID: 0}
   radarLine: {fileID: 399295367}
   antennaLine: {fileID: 1167152052}
+  radarBlue: {fileID: 0}
+  radarRed: {fileID: 0}
+  sweepLine: {fileID: 0}
+  buildingOutlinesParent: {fileID: 0}
+  buildingOutlines: []
   amplitudeKnob: {fileID: 81001172}
   wavelengthKnob: {fileID: 16115381}
-  playerIcon: {fileID: 1857180088}
-  interactableIcon1: {fileID: 0}
-  interactableIcon2: {fileID: 0}
-  interactableIcon3: {fileID: 0}
-  interactableIcon4: {fileID: 0}
+  interactables: []
+  radarIcons: []
+  iconPrefab: {fileID: 0}
+  radarParent: {fileID: 0}
   amplitudeTrigger: {fileID: 81001171}
   wavelengthTrigger: {fileID: 16115380}
+  ground: {fileID: 0}
+  playerTransform: {fileID: 0}
+  distancePlayerRadar: 0
+  errorMargin: 0.1
+  radarOffset: {x: 0, y: 0}
 --- !u!1 &912202524
 GameObject:
   m_ObjectHideFlags: 0
@@ -15755,13 +15768,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6936dafd1a45526408e495d9bf6d49f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExitWarning
-  warningText: {fileID: 2127583074}
-  volume: {fileID: 832575518}
-  volumeProfile: {fileID: 0}
-  filmGrain: {fileID: 0}
-  grainStartValue: 0.5
-  grainEndValue: 1
-  grainSpeed: 0
+  playerUI: {fileID: 0}
+  warningText: 
 --- !u!43 &964679643
 Mesh:
   m_ObjectHideFlags: 0
@@ -20277,8 +20285,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 260f588dc8fe7ed47a247b9ab7fecb98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RadarSweepLine
-  goober: {fileID: 717147653}
-  playerIcon: {fileID: 1857180088}
+  frequencyMatch: {fileID: 0}
+  rotationSpeed: 150
+  radarSize: 30
 --- !u!4 &6437186342627990527
 Transform:
   m_ObjectHideFlags: 0
