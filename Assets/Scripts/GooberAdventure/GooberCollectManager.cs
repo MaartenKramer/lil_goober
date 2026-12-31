@@ -4,12 +4,13 @@ public class GooberCollectManager : MonoBehaviour
 {
     public static GooberCollectManager instance;
     [SerializeField] private FrequencyMatchGame frequencyMatch;
+    [SerializeField] private RadarUI radarUI;
 
     [SerializeField] private PlayerUI playerUI;
     [SerializeField] private string baseReturnText;
 
-    private int totalScanAmount = 0;
-    private int currentScanAmount = 0;
+    public int totalScanAmount = 0;
+    public int currentScanAmount = 0;
 
     [SerializeField] private GameObject bunkerCollider;
 
@@ -46,6 +47,8 @@ public class GooberCollectManager : MonoBehaviour
             AdventureCompleted();
         else
             playerUI.SetTopText($"{currentScanAmount} / {totalScanAmount} things collected", false, true, false);
+        
+        radarUI.SetSampleActive(index);
     }
 
     private void AdventureCompleted()
