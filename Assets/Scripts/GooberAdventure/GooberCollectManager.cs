@@ -57,7 +57,7 @@ public class GooberCollectManager : MonoBehaviour
         bunkerCollider.SetActive(true);
     }
 
-    private void EndOfGame()
+    public void EndOfGame()
     {
         radarPlayerIcon.SetActive(false);
         goober.SetActive(false);
